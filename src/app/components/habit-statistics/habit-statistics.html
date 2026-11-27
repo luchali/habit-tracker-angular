@@ -79,21 +79,21 @@
     title="Total Habits"
     [value]="totalHabits().toString()"
     [description]="totalDescription()"
-    icon="📋"
+    icon="clipboard-list"
   />
 
   <app-stat-card
     title="Completed Today"
     [value]="completedLabel()"
     [progress]="dailyProgress()"
-    icon="✅"
+    icon="square-check"
   />
 
   <app-stat-card
     title="Top Active Streak"
     [value]="maxStreak() + ' days'"
     description="Keep it going!"
-    icon="🔥"
+    icon="flame"
     variant="success"
   />
 
@@ -101,6 +101,6 @@
     title="Today's Goal"
     [value]="dailyProgress() + '%'"
     [description]="remainingLabel()"
-    icon="🎯"
+    icon="goal"
   />
 </section>

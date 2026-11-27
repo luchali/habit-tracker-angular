@@ -1,9 +1,10 @@
 import { Component, input, output, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Habit } from '@app/models/habit.model';
+import { LucideDynamicIcon } from '@lucide/angular';
 
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, LucideDynamicIcon],
   selector: 'app-archived-habits',
   styleUrl: './archived-habits.scss',
   templateUrl: './archived-habits.html',
@@ -13,6 +14,7 @@ export class ArchivedHabits {
   restoreHabit = output<number>();
   isExpanded = signal(true);
   deleteHabit = output<number>();
+  icon = input<string>('archive');
 
   toggleArchive(): void {
     this.isExpanded.update(value => !value);

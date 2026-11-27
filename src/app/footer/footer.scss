@@ -1,4 +1,5 @@
 @use 'utils/variables' as v;
+@use 'utils/mixins' as m;
 
 .footer {
     display: flex;
@@ -26,5 +27,11 @@
             transform: scale(1.02);
                 text-decoration-line: underline;
         }
+    }
+
+    @include m.mobile {
+      &_a{
+        font-size: 13px;
+      }
     }
 }

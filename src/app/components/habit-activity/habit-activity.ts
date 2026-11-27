@@ -3,16 +3,18 @@ import { Habit } from '@models/habit.model';
 import { formatDate } from '@utils/format-date';
 import { SectionHeading } from '../section-heading/section-heading';
 import { isHabitScheduled } from '@utils/is-habit-scheduled';
+import { LucideDynamicIcon } from '@lucide/angular';
 
 @Component({
-  imports: [SectionHeading],
+  imports: [SectionHeading, LucideDynamicIcon],
   selector: 'app-habit-activity',
   styleUrl: './habit-activity.scss',
   templateUrl: './habit-activity.html',
 })
 export class HabitActivity {
   habits = input.required<Habit[]>();
-   readonly today = formatDate(new Date());
+  
+  readonly today = formatDate(new Date());
 
   readonly days = this.getLast7Days();
 

@@ -44,7 +44,6 @@
     border-radius: v.$radius-md;
     background: v.$primary-light;
 
-    color: v.$primary-color;
     font-size: 22px;
   }
 
@@ -203,6 +202,11 @@
     font-size: 11px;
   }
 
+  &__buttons{
+    display: flex;
+    gap:5px;  
+  }
+
   &__restore {
     display: flex;
     align-items: center;
@@ -285,6 +289,10 @@
 
     &__title {
       font-size: 16px;
+    }
+
+    &__buttons{
+      flex-direction: column;
     }
 
     &__restore {
