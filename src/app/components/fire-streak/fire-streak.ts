@@ -13,7 +13,6 @@ export class FireStreak {
   habit = input.required<Habit>();
 
   streak = computed(() =>
-    // calculateStreak(this.habit().completedDates)
    calculateScheduledStreak(this.habit())
   );
 }

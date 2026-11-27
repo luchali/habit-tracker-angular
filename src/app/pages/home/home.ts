@@ -102,51 +102,6 @@ export class Home {
     return `${year}-${month}-${day}`;
   }
 
-//   toggleHabit(id: number) {
-//     const habit = this.habits().find(item => item.id === id);
-
-//    if (!habit) {
-//   return;
-// }
-
-// const today = this.getToday();
-// const isAlreadyCompleted = habit.completedDates.includes(today);
-
-// if (!isHabitScheduled(habit, new Date()) && !isAlreadyCompleted) {
-//   const confirmed = window.confirm(
-//     `"${habit.title}" is not scheduled for today.\n\n` +
-//     'Do you want to mark it as completed anyway?'
-//   );
-
-//   if (!confirmed) {
-//     return;
-//   }
-// }
-
-//     const today = this.getToday();
-    
-//     this.habits.update(habits =>
-//       habits.map(habit => {
-//         if (habit.id !== id) {
-//           return habit;
-//         }
-
-//         const isCompletedToday =
-//           habit.completedDates.includes(today);
-
-//         return {
-//           ...habit,
-
-//           completedDates: isCompletedToday
-//             ? habit.completedDates.filter(date => date !== today)
-//             : [...habit.completedDates, today],
-//         };
-//       })
-//     );
-
-//     this.saveHabits(this.habits());
-//   }
-
   toggleHabit(id: number): void {
     const habit = this.habits().find(item => item.id === id);
 
@@ -192,7 +147,7 @@ export class Home {
   if (!habits.length) {
     return 0;
   }
-  
+
   return Math.max(
     ...habits.map(habit => calculateScheduledStreak(habit))
   );
@@ -211,18 +166,6 @@ export class Home {
 
     this.saveHabits(this.habits());
   }
-
-  // openEditHabit(id: number): void {
-  //   const habit = this.habits().find(habit => habit.id === id);
-
-  //   if (!habit) {
-  //     return;
-  //   }
-
-  //   this.editingHabit.set(habit);
-  //   this.editTitle.set(habit.title);
-  //   this.editContent.set(habit.content);
-  // }
 
   openAddModal(): void {
   this.editingHabit.set(null);
@@ -332,10 +275,6 @@ saveHabitFromModal(data: HabitFormData): void {
   }
   
   protected readonly isAddModalOpen = signal(false);
-
-  // openAddModal(): void {
-  //   this.isAddModalOpen.set(true);
-  // }
 
   closeAddModal(): void {
     this.isAddModalOpen.set(false);

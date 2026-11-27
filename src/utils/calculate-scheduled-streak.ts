@@ -12,7 +12,6 @@ export function calculateScheduledStreak(habit: Habit): number {
   let streak = 0;
   let started = false;
 
-  // Обмеження для захисту від надмірного циклу
   for (let i = 0; i < 3660; i++) {
     const key = formatDate(date);
 
@@ -27,8 +26,6 @@ export function calculateScheduledStreak(habit: Habit): number {
       } else if (started) {
         break;
       } else {
-        // Поточний запланований день ще можна виконати.
-        // Перевіряємо попередній запланований день.
         started = true;
       }
     }
