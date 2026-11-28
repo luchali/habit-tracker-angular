@@ -275,6 +275,11 @@
     font-size: 13px;
   }
 
+  &__emoji {
+  font-size: 22px;
+  line-height: 1;
+}
+
   @include m.mobile {
     &__habit {
       flex-wrap: wrap;

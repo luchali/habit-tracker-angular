@@ -270,7 +270,11 @@
 
   transition: opacity 0.2s ease;
 }
-
+  &__emoji {
+    display: inline-block;
+    font-size: 24px;
+    line-height: 1;
+  }
 
   &__menu-button,
   &__menu-item,

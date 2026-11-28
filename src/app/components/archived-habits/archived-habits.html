@@ -54,23 +54,9 @@
             [style.--habit-color]="habit.color ?? '#2861c4'"
             aria-hidden="true"
           >
-            @switch (habit.icon) {
-              @case ('dumbbell') {
-                <span>🏋️</span>
-              }
-
-              @case ('book-open') {
-                <span>📖</span>
-              }
-
-              @case ('moon') {
-                <span>🌙</span>
-              }
-
-              @default {
-                <span>💧</span>
-              }
-            }
+          <span class="archive__emoji">
+            {{ habit.icon ?? '💧' }}
+          </span>
           </div>
 
           <div class="archive__habit-info">

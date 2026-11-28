@@ -16,12 +16,20 @@ import {
 import { isHabitScheduled } from '@utils/is-habit-scheduled';
 import { calculateScheduledStreak } from '@utils/calculate-scheduled-streak';
 
+const legacyIcons: Record<string, string> = {
+  droplets: '💧',
+  dumbbell: '🏋️',
+  'book-open': '📖',
+  moon: '🌙',
+};
+
 @Component({
   imports: [HabitCard, HabitForm, HabitStatistics, HabitActivity, UiCard, ArchivedHabits, HeroSection, HabitModal],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
 })
+
 export class Home {
   protected readonly habits = signal<Habit[]>(this.loadHabits());
   protected readonly activeHabits = computed(() =>
@@ -87,7 +95,7 @@ export class Home {
 
       frequency: habit.frequency ?? 'daily',
       customDays: habit.customDays ?? [],
-      icon: habit.icon ?? 'droplets',
+      icon: legacyIcons[habit.icon ?? ''] ?? habit.icon ?? '💧',
       color: habit.color ?? '#2861c4',
     }));
   }

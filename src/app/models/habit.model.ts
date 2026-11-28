@@ -1,16 +1,8 @@
 export type HabitFrequency = 'daily' | 'weekdays' | 'custom';
 
-export type HabitIcon =
-  | 'droplets'
-  | 'dumbbell'
-  | 'book-open'
-  | 'moon';
+export type HabitIcon = string;
 
-export type HabitColor =
-  | '#2861c4'
-  | '#635bff'
-  | '#047857'
-  | '#dc2626';
+export type HabitColor = string;
 
 export interface Habit {
     id: number;

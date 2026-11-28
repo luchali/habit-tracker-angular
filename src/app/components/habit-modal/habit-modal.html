@@ -133,36 +133,129 @@
         <div class="habit-modal__field">
         <label>Icon & Color Tag</label>
 
+        <div class="habit-modal__icons-header">
+          <span>Your emojis ({{ icons().length }}/10)</span>
+
+          <button
+            type="button"
+            class="habit-modal__edit-icons"
+            (click)="isEditingIcons.update(value => !value)"
+          >
+            {{ isEditingIcons() ? 'Done' : 'Edit' }}
+          </button>
+        </div>
         <div class="habit-modal__icons">
-            @for (icon of icons; track icon.value) {
+          @for (emoji of icons(); track emoji) {
             <button
-                type="button"
-                [class.is-active]="selectedIcon() === icon.value"
-                [attr.aria-label]="'Select ' + icon.value + ' icon'"
-                [attr.aria-pressed]="selectedIcon() === icon.value"
-                (click)="selectedIcon.set(icon.value)"
+              type="button"
+              class="habit-modal__icon-button"
+              [class.is-active]="
+                !isEditingIcons() && selectedIcon() === emoji
+              "
+              [class.is-editing]="isEditingIcons()"
+              [attr.aria-label]="
+                isEditingIcons()
+                  ? 'Remove emoji ' + emoji
+                  : 'Select emoji ' + emoji
+              "
+              [attr.aria-pressed]="
+                !isEditingIcons() && selectedIcon() === emoji
+              "
+              (click)="
+                isEditingIcons()
+                  ? removeIcon(emoji)
+                  : selectedIcon.set(emoji)
+              "
             >
-                {{ icon.symbol }}
+              <span>{{ emoji }}</span>
+
+              @if (isEditingIcons()) {
+                <span class="habit-modal__icon-remove" aria-hidden="true">
+                  ×
+                </span>
+              }
             </button>
-            }
+          }
+
+          @if (icons().length < 10 && !isEditingIcons()) {
+            <button
+              type="button"
+              class="habit-modal__add-icon"
+              aria-label="Add custom emoji"
+              (click)="openEmojiPicker()"
+            >
+              +
+            </button>
+          }
+        </div>
+
+        @if (showEmojiPicker()) {
+          <app-emoji-picker
+            (emojiSelected)="onEmojiSelected($event)"
+            (closed)="closeEmojiPicker()"
+          />
+        }
+
+        <div class="habit-modal__colors-header">
+          <span>Your colors ({{ colors().length }}/10)</span>
+
+          <button
+            type="button"
+            class="habit-modal__edit-colors"
+            (click)="isEditingColors.update(value => !value)"
+          >
+            {{ isEditingColors() ? 'Done' : 'Edit' }}
+          </button>
         </div>
 
         <div class="habit-modal__colors">
-            @for (color of colors; track color) {
+          @for (color of colors(); track color) {
             <button
-                type="button"
-                class="habit-modal__color"
-                [style.background-color]="color"
-                [class.is-active]="selectedColor() === color"
-                [attr.aria-label]="'Select color ' + color"
-                [attr.aria-pressed]="selectedColor() === color"
-                (click)="selectedColor.set(color)"
+              type="button"
+              class="habit-modal__color-button"
+              [style.background-color]="color"
+              [class.is-active]="
+                !isEditingColors() && selectedColor() === color
+              "
+              [class.is-editing]="isEditingColors()"
+              [attr.aria-label]="
+                isEditingColors()
+                  ? 'Remove color ' + color
+                  : 'Select color ' + color
+              "
+              [attr.aria-pressed]="
+                !isEditingColors() && selectedColor() === color
+              "
+              (click)="
+                isEditingColors()
+                  ? removeColor(color)
+                  : selectedColor.set(color)
+              "
             >
-                @if (selectedColor() === color) {
+              @if (!isEditingColors() && selectedColor() === color) {
                 <span aria-hidden="true">✓</span>
-                }
+              }
+
+              @if (isEditingColors()) {
+                <span class="habit-modal__color-remove" aria-hidden="true">
+                  ×
+                </span>
+              }
             </button>
-            }
+          }
+
+          @if (colors().length < 10 && !isEditingColors()) {
+            <label class="habit-modal__add-color">
+              <span aria-hidden="true">+</span>
+
+              <input
+                type="color"
+                aria-label="Add custom color"
+                [value]="selectedColor()"
+                (change)="onColorChange($event)"
+              />
+            </label>
+          }
         </div>
         </div>
 

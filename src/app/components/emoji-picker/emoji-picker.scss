@@ -1,0 +1,87 @@
+@use 'utils/variables' as v;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.emoji-picker {
+  padding: 16px;
+
+  background: v.$uicard-color;
+  border: 1px solid v.$uicardborder-color;
+  border-radius: v.$radius-lg;
+  box-shadow: v.$shadow-card;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+
+    h3 {
+      margin: 0;
+      color: v.$text-primary;
+      font-size: 15px;
+    }
+
+    button {
+      width: 30px;
+      height: 30px;
+
+      border: none;
+      border-radius: 50%;
+
+      background: v.$primary-light;
+      cursor: pointer;
+    }
+  }
+
+  &__element {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 330px;
+
+  // Light theme
+  color-scheme: light;
+
+  // Main colors
+  --background: #ffffff;
+  --border-color: #e5e7eb;
+  --border-radius: 12px;
+
+  // Search
+  --input-font-color: #172b4d;
+  --input-placeholder-color: #94a3b8;
+  --input-border-color: #d1d5db;
+  --input-border-radius: 10px;
+
+  // Navigation
+  --indicator-color: #2861c4;
+  --category-font-color: #172b4d;
+
+  // Hover and selected states
+  --button-hover-background: #eaf1ff;
+  --button-active-background: #dbeafe;
+  --outline-color: #2861c4;
+
+  // Emoji layout
+  --num-columns: 7;
+  --emoji-size: 1.5rem;
+  --emoji-padding: 0.35rem;
+}
+}
+
+@media (max-width: 500px) {
+  .emoji-picker {
+    padding: 12px;
+
+    &__element {
+      height: 280px;
+      --emoji-size: 1.35rem;
+      --emoji-padding: 0.25rem;
+    }
+  }
+}
