@@ -423,6 +423,13 @@
   line-height: 1;
 }
 
+&__add-symbol {
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1;
+  font-family: inherit;
+}
+
 &__add-color {
   position: relative;
 
@@ -438,9 +445,6 @@
 
   background: v.$uicard-color;
   color: v.$primary-color;
-
-  font-size: 26px;
-  font-weight: 600;
 
   cursor: pointer;
   overflow: hidden;
@@ -504,8 +508,6 @@
   background: v.$uicard-color;
   color: v.$primary-color;
 
-  font-size: 25px;
-  font-weight: 600;
   cursor: pointer;
 
   &:hover {

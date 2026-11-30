@@ -184,7 +184,7 @@
               aria-label="Add custom emoji"
               (click)="openEmojiPicker()"
             >
-              +
+              <span class="habit-modal__add-symbol" aria-hidden="true">+</span>
             </button>
           }
         </div>
@@ -246,7 +246,7 @@
 
           @if (colors().length < 10 && !isEditingColors()) {
             <label class="habit-modal__add-color">
-              <span aria-hidden="true">+</span>
+              <span class="habit-modal__add-symbol" aria-hidden="true">+</span>
 
               <input
                 type="color"
