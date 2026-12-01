@@ -1,0 +1,14 @@
+<div
+  class="loading"
+  [class.loading--fullscreen]="fullscreen()"
+  role="status"
+  aria-live="polite"
+>
+  <div class="loading__spinner" aria-hidden="true">
+    <span>✓</span>
+  </div>
+
+  <p class="loading__message">
+    {{ message() }}
+  </p>
+</div>

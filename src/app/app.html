@@ -1,5 +1,12 @@
-<app-header></app-header>
+<app-header />
 
-<app-home></app-home>
+<router-outlet />
 
-<app-footer></app-footer>
+@if (loading.isLoading()) {
+  <app-loading
+    message="Loading your habits..."
+    [fullscreen]="true"
+  />
+}
+
+<app-footer />
