@@ -1,15 +1,29 @@
-<!-- <header class="header">
-    <img class="header_logo" src="logo.png"/>
-</header> -->
 <header class="header">
   <div class="header__container">
-    <a class="header__brand" href="/" aria-label="My Habits home">
+    <a class="header__brand" routerLink="/" aria-label="My Habits home">
       <img class="header__logo" src="logo.png" alt="My Habits logo"/>
       <span class="header__name">My Habits</span>
     </a>
 
-    <span class="header__label">
-      Habit Tracker
-    </span>
+     <nav class="header__nav" aria-label="Main navigation">
+      <a
+        class="header__nav-link"
+        routerLink="/"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+      >
+        Habit Tracker
+      </a>
+
+      <a
+        class="header__nav-link"
+        routerLink="/about"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+      >
+        About Us
+      </a>
+    </nav>
   </div>
 </header>

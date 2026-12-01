@@ -8,6 +8,12 @@ export const routes: Routes = [
       import('@pages/home/home').then(m => m.Home),
   },
   {
+    path: 'about',
+    title: 'About Us | Habit Tracker',
+    loadComponent: () =>
+      import('@pages/about/about').then(m => m.About),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

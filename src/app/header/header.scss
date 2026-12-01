@@ -46,24 +46,82 @@
     font-weight: 700;
   }
 
-  &__label {
-    padding: 8px 14px;
+  &__nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 
-    background: v.$primary-light;
+  padding: 4px;
+
+  background: v.$background-color;
+  border-radius: v.$radius-md;
+}
+
+&__nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 16px;
+
+  border-radius: v.$radius-sm;
+
+  color: v.$text-secondary;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
     color: v.$primary-color;
-
-    border-radius: v.$radius-sm;
-    font-size: 13px;
-    font-weight: 600;
+    background: v.$primary-light;
   }
+
+  &.is-active {
+    background: v.$primary-color;
+    color: v.$uicard-color;
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$primary-color;
+    outline-offset: 3px;
+  }
+}
 
   @include m.mobile {
-    &__container {
-      padding: 12px 16px;
-    }
-
-    &__label {
-      display: none;
-    }
+  &__container {
+    padding: 12px 16px;
+    gap: 12px;
   }
+
+  &__logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  &__name {
+    font-size: 15px;
+  }
+
+  &__nav-link {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
+
+@include m.mobile-small {
+  &__container {
+    flex-wrap: wrap;
+  }
+
+  &__nav {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 }

@@ -1,6 +1,12 @@
-<app-header />
+<div class="app-layout">
+  <app-header />
 
-<router-outlet />
+  <main class="app-layout__main">
+    <router-outlet />
+  </main>
+
+  <app-footer />
+</div>
 
 @if (loading.isLoading()) {
   <app-loading
@@ -8,5 +14,3 @@
     [fullscreen]="true"
   />
 }
-
-<app-footer />

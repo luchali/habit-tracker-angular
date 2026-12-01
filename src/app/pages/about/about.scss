@@ -1,0 +1,41 @@
+@use 'utils/variables' as v;
+
+.about {
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 24px;
+
+  h1 {
+    color: v.$primary-color;
+    font-size: 36px;
+  }
+
+  h2 {
+    margin-top: 32px;
+    color: v.$text-primary;
+  }
+
+  p {
+    max-width: 680px;
+    line-height: 1.7;
+    color: v.$text-secondary;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: v.$text-secondary;
+
+      &::before {
+        content: '•';
+        color: v.$primary-color;
+      }
+    }
+  }
+}
