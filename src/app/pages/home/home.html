@@ -1,44 +1,15 @@
 <div class="home">
-  <!-- <app-section-heading
-  class="home_title"
-  title="My Habits"
-  subtitle="Build better habits, one day at a time."
-/> -->
+
   <app-hero-section
     class="home__hero"
     (addClicked)="openAddModal()"
   />
-
-    <!-- <app-ui-card class="home__form">
-      <app-habit-form
-        (habitCreated)="addHabit($event)"
-      ></app-habit-form>
-    </app-ui-card> -->
 
     <app-habit-statistics
       class="home__statistics"
       [habits]="habits()"
       [maxStreak]="maxStreak()"
     ></app-habit-statistics>
-
-<!-- 
-    <div class="streak">
-      <img
-        class="streak__fire"
-        src="fire-streak.gif"
-        alt="Fire streak"
-      />
-
-      <div class="streak__info">
-        <span class="streak__count">
-          {{ maxStreak() }}
-        </span>
-
-        <span class="streak__text">
-          max day streak
-        </span>
-      </div>
-    </div> -->
 
   <div class="home_statisticsection">
     <app-ui-card>
@@ -79,62 +50,6 @@
     </app-ui-card>
   </div>
 
-  <!-- @if (editingHabit()) {
-  <div class="edit-overlay" (click)="closeEditHabit()">
-    <div
-      class="edit-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="edit-habit-title"
-      (click)="$event.stopPropagation()"
-    >
-      <div class="edit-modal__header">
-        <h2 id="edit-habit-title">Edit habit</h2>
-
-        <button
-          type="button"
-          aria-label="Close editor"
-          (click)="closeEditHabit()"
-        >
-          ✕
-        </button>
-      </div>
-
-      <form (submit)="saveEditedHabit(); $event.preventDefault()">
-        <label for="edit-title">Habit name</label>
-
-        <input
-          id="edit-title"
-          type="text"
-          maxlength="30"
-          required
-          [value]="editTitle()"
-          (input)="editTitle.set($any($event.target).value)"
-        />
-
-        <label for="edit-content">Description</label>
-
-        <input
-          id="edit-content"
-          type="text"
-          [value]="editContent()"
-          (input)="editContent.set($any($event.target).value)"
-        />
-
-        <div class="edit-modal__actions">
-          <button type="button" (click)="closeEditHabit()">
-            Cancel
-          </button>
-
-          <button type="submit" [disabled]="!editTitle().trim()">
-            Save changes
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-} -->
-
 @if (archivedHabits().length > 0) {
   <div class="home__archive">
     <app-ui-card>
@@ -153,31 +68,4 @@
     (closed)="closeHabitModal()"
   />
 }
-<!-- @if (isAddModalOpen()) {
-  <div class="edit-overlay" (click)="closeAddModal()">
-    <div
-      class="edit-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="add-habit-title"
-      (click)="$event.stopPropagation()"
-    >
-      <div class="edit-modal__header">
-        <h2 id="add-habit-title">Add New Habit</h2>
-
-        <button
-          type="button"
-          aria-label="Close add habit dialog"
-          (click)="closeAddModal()"
-        >
-          ✕
-        </button>
-      </div>
-
-      <app-habit-form
-        (habitCreated)="onHabitCreated($event)"
-      />
-    </div>
-  </div>
-} -->
 </div>

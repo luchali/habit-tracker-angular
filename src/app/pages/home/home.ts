@@ -1,11 +1,8 @@
 import { Component, signal, computed } from '@angular/core';
 import { HabitCard } from '@components/habit-card/habit-card';
 import { Habit } from '@models/habit.model';
-import { HabitForm } from '@components/habit-form/habit-form';
-import { calculateStreak } from '@utils/calculate-streak';
 import { HabitStatistics } from '@components/habit-statistics/habit-statistics';
 import { HabitActivity } from '@components/habit-activity/habit-activity';
-import { SectionHeading } from '@app/components/section-heading/section-heading';
 import { UiCard } from '@app/components/ui-card/ui-card';
 import { ArchivedHabits } from '@app/components/archived-habits/archived-habits';
 import { HeroSection } from '@app/components/hero-section/hero-section';
@@ -14,174 +11,85 @@ import {
   HabitFormData,
 } from '@components/habit-modal/habit-modal';
 import { isHabitScheduled } from '@utils/is-habit-scheduled';
-import { calculateScheduledStreak } from '@utils/calculate-scheduled-streak';
-
-const legacyIcons: Record<string, string> = {
-  droplets: '💧',
-  dumbbell: '🏋️',
-  'book-open': '📖',
-  moon: '🌙',
-};
+import { inject } from '@angular/core';
+import { HabitService } from '@app/services/habit';
 
 @Component({
-  imports: [HabitCard, HabitForm, HabitStatistics, HabitActivity, UiCard, ArchivedHabits, HeroSection, HabitModal],
+  imports: [HabitCard, HabitStatistics, HabitActivity, UiCard, ArchivedHabits, HeroSection, HabitModal],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
 })
 
 export class Home {
-  protected readonly habits = signal<Habit[]>(this.loadHabits());
-  protected readonly activeHabits = computed(() =>
-    this.habits().filter(habit => !habit.archived)
-  );
-  protected readonly archivedHabits = computed(() =>
-    this.habits().filter(habit => habit.archived === true)
-  );
+  protected readonly habitService = inject(HabitService);
+  
+  protected readonly habits = this.habitService.habits;
+  protected readonly activeHabits = this.habitService.activeHabits;
+  protected readonly archivedHabits = this.habitService.archivedHabits;
+  protected readonly maxStreak = this.habitService.maxStreak;
 
   protected readonly editingHabit = signal<Habit | null>(null);
-  protected readonly editTitle = signal('');
-  protected readonly editContent = signal('');
+  protected readonly isAddModalOpen = signal(false);
 
-  addHabit(data: HabitFormData): void {
-    const newHabit: Habit = {
-      id: Date.now(),
-      title: data.title,
-      content: data.content,
-      createdAt: new Date(),
-      completedToday: false,
-      completedDates: [],
+toggleHabit(id: number): void {
+  const habit = this.habitService.getHabitById(id);
 
-      frequency: data.frequency,
-      customDays: [...data.customDays],
-      icon: data.icon,
-      color: data.color,
-    };
-
-   this.habits.update(habits => {
-      const updatedHabits = [
-        ...habits,
-        newHabit,
-      ];
-
-      localStorage.setItem(
-        'habits',
-        JSON.stringify(updatedHabits)
-      );
-
-      return updatedHabits;
-    });
+  if (!habit) {
+    return;
   }
-  private saveHabits(habits: Habit[]) {
-    localStorage.setItem(
-      'habits',
-      JSON.stringify(habits)
+
+  const now = new Date();
+
+  const today = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, '0'),
+    String(now.getDate()).padStart(2, '0'),
+  ].join('-');
+
+  const isCompleted = habit.completedDates.includes(today);
+
+  if (!isHabitScheduled(habit, now) && !isCompleted) {
+    const confirmed = window.confirm(
+      `"${habit.title}" is not scheduled for today.\n\n` +
+      'Do you want to mark it as completed anyway?'
     );
-  }
-
- private loadHabits(): Habit[] {
-    const savedHabits = localStorage.getItem('habits');
-
-    if (!savedHabits) {
-      return [];
-    }
-
-    const parsedHabits = JSON.parse(savedHabits);
-
-    return parsedHabits.map((habit: Habit) => ({
-      ...habit,
-      createdAt: new Date(habit.createdAt),
-      completedDates: habit.completedDates ?? [],
-
-      frequency: habit.frequency ?? 'daily',
-      customDays: habit.customDays ?? [],
-      icon: legacyIcons[habit.icon ?? ''] ?? habit.icon ?? '💧',
-      color: habit.color ?? '#2861c4',
-    }));
-  }
-
-  private getToday(): string {
-    const today = new Date();
-
-    const year = today.getFullYear();
-    const month = String(today.getMonth() + 1).padStart(2, '0');
-    const day = String(today.getDate()).padStart(2, '0');
-
-    return `${year}-${month}-${day}`;
-  }
-
-  toggleHabit(id: number): void {
-    const habit = this.habits().find(item => item.id === id);
-
-    if (!habit) {
-      return;
-    }
-
-    const today = this.getToday();
-    const isAlreadyCompleted = habit.completedDates.includes(today);
-
-    if (!isHabitScheduled(habit, new Date()) && !isAlreadyCompleted) {
-      const confirmed = window.confirm(
-        `"${habit.title}" is not scheduled for today.\n\n` +
-        'Do you want to mark it as completed anyway?'
-      );
-
-      if (!confirmed) {
-        return;
-      }
-    }
-
-    this.habits.update(habits =>
-      habits.map(item => {
-        if (item.id !== id) {
-          return item;
-        }
-
-        return {
-          ...item,
-          completedDates: isAlreadyCompleted
-            ? item.completedDates.filter(date => date !== today)
-            : [...item.completedDates, today],
-        };
-      })
-    );
-
-    this.saveHabits(this.habits());
-  }
-
-  maxStreak = computed(() => {
-  const habits = this.activeHabits();
-
-  if (!habits.length) {
-    return 0;
-  }
-
-  return Math.max(
-    ...habits.map(habit => calculateScheduledStreak(habit))
-  );
-});
-
-  deleteHabit(id: number) {
-    const confirmed = confirm(  'Are you sure you want to delete this habit? This action cannot be undone.');
 
     if (!confirmed) {
       return;
     }
-
-    this.habits.update(habits =>
-      habits.filter(habit => habit.id !== id)
-    );
-
-    this.saveHabits(this.habits());
   }
 
-  openAddModal(): void {
+  this.habitService.toggleHabit(id);
+}
+
+deleteHabit(id: number): void {
+  const confirmed = window.confirm(
+    'Are you sure you want to delete this habit? This action cannot be undone.'
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  this.habitService.deleteHabit(id);
+}
+
+archiveHabit(id: number): void {
+  this.habitService.archiveHabit(id);
+}
+
+restoreHabit(id: number): void {
+  this.habitService.restoreHabit(id);
+}
+
+openAddModal(): void {
   this.editingHabit.set(null);
   this.isAddModalOpen.set(true);
 }
 
 openEditHabit(id: number): void {
-  const habit = this.habits().find(item => item.id === id);
+  const habit = this.habitService.getHabitById(id);
 
   if (!habit) {
     return;
@@ -197,99 +105,14 @@ closeHabitModal(): void {
 }
 
 saveHabitFromModal(data: HabitFormData): void {
-  const editingHabit = this.editingHabit();
+const editingHabit = this.editingHabit();
 
   if (editingHabit) {
-    this.habits.update(habits =>
-      habits.map(habit =>
-        habit.id === editingHabit.id
-          ? {
-              ...habit,
-              title: data.title,
-              content: data.content,
-
-              frequency: data.frequency,
-              customDays: [...data.customDays],
-              icon: data.icon,
-              color: data.color,
-            }
-          : habit
-      )
-    );
-
-    this.saveHabits(this.habits());
+    this.habitService.updateHabit(editingHabit.id, data);
   } else {
-    this.addHabit(data);
+    this.habitService.addHabit(data);
   }
 
   this.closeHabitModal();
 }
-
-  closeEditHabit(): void {
-    this.editingHabit.set(null);
-  }
-
-  saveEditedHabit(): void {
-    const habit = this.editingHabit();
-    const title = this.editTitle().trim();
-    const content = this.editContent().trim();
-
-    if (!habit || !title) {
-      return;
-    }
-
-    this.habits.update(habits =>
-      habits.map(item =>
-        item.id === habit.id
-          ? {
-              ...item,
-              title,
-              content,
-            }
-          : item
-      )
-    );
-
-    this.saveHabits(this.habits());
-    this.closeEditHabit();
-  }
-
-  archiveHabit(id: number): void {
-    this.habits.update(habits =>
-      habits.map(habit =>
-        habit.id === id
-          ? { ...habit, archived: true, archivedAt: new Date().toISOString(), }
-          : habit
-      )
-    );
-
-    this.saveHabits(this.habits());
-  }
-
-  restoreHabit(id: number): void {
-    this.habits.update(habits =>
-      habits.map(habit =>
-        habit.id === id
-          ? {
-              ...habit,
-              archived: false,
-              archivedAt: undefined,
-            }
-          : habit
-      )
-    );
-
-    this.saveHabits(this.habits());
-  }
-  
-  protected readonly isAddModalOpen = signal(false);
-
-  closeAddModal(): void {
-    this.isAddModalOpen.set(false);
-  }
-
-  onHabitCreated(data: HabitFormData): void {
-    this.addHabit(data);
-    this.closeAddModal();
-  }
 }
